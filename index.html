@@ -3,37 +3,210 @@
   <head>
     <meta charset="utf-8">
     <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-    <title>Unity Web Player | EcoKnows</title>
+    <title>EcoKnows Creator</title>
     <link rel="shortcut icon" href="TemplateData/favicon.ico">
     <link rel="stylesheet" href="TemplateData/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              'sav-dark': '#1E1812',
+              'sav-night': '#14100B',
+              'sav-brown': '#211712',
+              'sav-tan': '#C9A56B',
+              'sav-sand': '#EAD9AE',
+              'sav-cream': '#F2E3C0',
+              'sav-wood': '#8FA86A',
+              'sav-amber': '#E8A33D',
+              'sav-rust': '#C9402B',
+            },
+            borderRadius: {
+              'panel': '10px',
+            },
+            fontFamily: {
+              'nav': ['Inter', 'Albert Sans', 'sans-serif'],
+            },
+          }
+        }
+      }
+    </script>
   </head>
-  <body>
-<p>Welcome to EcoKnowGames Human Wildlife Conflict simulation. In this game you will engage with different environmental entities to make decisions that support the sustainable wellbeing of people, the environment, and ecosystem. This is a general draft introduction to the game. I have kept the details of the game minimal so that players are not led on about the actions they will make.</p>
-
-    <div id="unity-container" class="unity-desktop">
-      <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
-      <div id="unity-loading-bar">
-        <div id="unity-logo"></div>
-        <div id="unity-progress-bar-empty">
-          <div id="unity-progress-bar-full"></div>
-        </div>
+  <body class="m-0 p-0 bg-sav-dark min-h-screen flex flex-col text-sav-cream">
+    <nav class="sticky top-0 z-50 flex w-full items-center justify-between bg-sav-night/90 backdrop-blur px-4 py-3 border-b border-sav-tan/20">
+      <div class="flex items-center gap-2">
+        <span class="font-nav text-sm font-bold text-sav-amber no-underline">
+          EcoKnows Creator
+        </span>
+        <span class="font-nav text-sm text-sav-cream/50">1.1.0</span>
       </div>
-      <div id="unity-warning"> </div>
-      <div id="unity-footer">
-        <div id="unity-logo-title-footer"></div>
-        <div id="unity-fullscreen-button"></div>
-        <div id="unity-build-title">EcoKnows</div>
+      <div class="hidden items-center gap-5 sm:flex">
+        <a
+          href="https://ecoknowgames.github.io/"
+          class="flex items-center gap-1.5 font-nav text-[10px] font-bold text-sav-tan no-underline transition-opacity hover:opacity-80"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          EcoKnow Project Site
+        </a>
+        <button
+          id="nav-fullscreen-button"
+          class="flex items-center gap-1.5 cursor-pointer rounded-panel border-2 border-sav-amber bg-transparent px-2.5 py-1 font-nav text-[10px] font-bold text-sav-amber no-underline transition-opacity hover:opacity-80"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+          Fullscreen
+        </button>
       </div>
+      <!-- Mobile hamburger -->
+      <button
+        id="mobile-menu-toggle"
+        class="cursor-pointer border-none bg-transparent p-0 text-sav-amber sm:hidden"
+        aria-label="Toggle menu"
+      >
+        <svg id="menu-icon-open" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="6" x2="20" y2="6"/><line x1="4" y1="18" x2="20" y2="18"/></svg>
+        <svg id="menu-icon-close" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="hidden"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </nav>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden flex-col gap-1 bg-sav-night px-4 pb-4 sm:hidden">
+      <a
+        href="https://ecoknowgames.github.io/briefings/"
+        class="flex items-center gap-2 rounded-panel px-3 py-2.5 font-nav text-[11px] font-bold text-sav-tan no-underline transition-colors hover:bg-white/5"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        Get Involved
+      </a>
+      <button
+        id="mobile-fullscreen-button"
+        class="flex items-center gap-2 cursor-pointer rounded-panel border-2 border-sav-amber bg-transparent px-3 py-2.5 font-nav text-[11px] font-bold text-sav-amber no-underline transition-colors hover:bg-white/5"
+      >
+        <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+        Fullscreen
+      </button>
     </div>
+
+    <main class="mx-auto w-full max-w-5xl flex-1 px-4 pb-12">
+
+      <!-- Intro -->
+      <section class="pt-8 pb-6 text-center">
+        <h1 class="font-nav text-2xl sm:text-3xl font-bold text-sav-amber">
+          Fence the herd. Sell the beef.
+        </h1>
+        <p class="mx-auto mt-3 max-w-3xl font-nav text-sm sm:text-base leading-relaxed text-sav-cream/90">
+          Lions roam the savanna and will tear down your fences. Protect 400 to 800 cattle
+          for four rounds while banking currency. Sell cattle for beef to fund expensive
+          fencing and relocate lions. Feed people while conserving the lion population.
+        </p>
+        <!-- Mini legend -->
+        <div class="mt-4 flex flex-wrap items-center justify-center gap-3 font-nav text-[11px] font-semibold text-sav-cream/70">
+          <span class="flex items-center gap-1.5"><span class="inline-block h-3 w-3 rounded-sm" style="background:#C9A56B"></span>Savanna</span>
+          <span class="flex items-center gap-1.5"><span class="inline-block h-3 w-3 rounded-sm" style="background:#EAD9AE"></span>Namib Desert</span>
+          <span class="flex items-center gap-1.5"><span class="inline-block h-3 w-3 rounded-sm" style="background:#8FA86A"></span>Woodland</span>
+          <span class="flex items-center gap-1.5"><span class="inline-block h-3 w-3 rounded-sm" style="background:#C9402B"></span>Fence</span>
+        </div>
+      </section>
+
+      <!-- Game -->
+      <div id="unity-container" class="unity-desktop">
+        <canvas id="unity-canvas" width=960 height=600 tabindex="-1"></canvas>
+        <div id="unity-loading-bar">
+          <div id="unity-logo"></div>
+          <div id="unity-progress-bar-empty">
+            <div id="unity-progress-bar-full"></div>
+          </div>
+        </div>
+        <div id="unity-warning"> </div>
+      </div>
+
+      <!-- How to play -->
+      <section class="mt-10">
+        <h2 class="mb-4 font-nav text-lg sm:text-xl font-bold text-sav-tan">
+          How to play
+        </h2>
+        <div class="grid gap-3 sm:grid-cols-2">
+          <div class="rounded-panel border border-sav-tan/20 bg-sav-brown p-4">
+            <h3 class="font-nav text-sm font-bold text-sav-amber">Relocate lions</h3>
+            <p class="mt-1 font-nav text-xs leading-relaxed text-sav-cream/85">
+              <span class="font-semibold text-sav-cream">Left-click</span> a lion to pick it
+              up, then <span class="font-semibold text-sav-cream">right-click</span> an empty
+              land cell to release it. Moving lions costs nothing &mdash; drop them far from
+              your herd.
+            </p>
+          </div>
+          <div class="rounded-panel border border-sav-tan/20 bg-sav-brown p-4">
+            <h3 class="font-nav text-sm font-bold text-sav-amber">Harvest &amp; introduce cattle</h3>
+            <p class="mt-1 font-nav text-xs leading-relaxed text-sav-cream/85">
+              <span class="font-semibold text-sav-cream">Left-click</span> a cow to harvest it
+              into 1 <span class="font-semibold text-sav-cream">Beef</span> (your only income,
+              sellable for 2 currency). <span class="font-semibold text-sav-cream">Right-click</span>
+              an empty land cell to introduce a new cow for 10 currency.
+            </p>
+          </div>
+          <div class="rounded-panel border border-sav-tan/20 bg-sav-brown p-4">
+            <h3 class="font-nav text-sm font-bold text-sav-amber">Build &amp; dismantle fences</h3>
+            <p class="mt-1 font-nav text-xs leading-relaxed text-sav-cream/85">
+              <span class="font-semibold text-sav-cream">Right-click</span> a land cell to
+              build a fence (15&ndash;30 currency depending on level). <span class="font-semibold text-sav-cream">Left-click</span>
+              a fence to dismantle it for a ~half refund.
+            </p>
+          </div>
+          <div class="rounded-panel border border-sav-tan/20 bg-sav-brown p-4">
+            <h3 class="font-nav text-sm font-bold text-sav-amber">Beware the lions</h3>
+            <p class="mt-1 font-nav text-xs leading-relaxed text-sav-cream/85">
+              A lion that steps onto a fenced cell has a 25% chance to tear the fence down.
+              Watch for the red flashing when a cell is over 100 cattle &mdash; cull or sell
+              before the herd starves or the cells overflow.
+            </p>
+          </div>
+          <div class="rounded-panel border border-sav-tan/20 bg-sav-brown p-4 sm:col-span-2">
+            <h3 class="font-nav text-sm font-bold text-sav-amber">How you win</h3>
+            <p class="mt-1 font-nav text-xs leading-relaxed text-sav-cream/85">
+              Keep <span class="font-semibold text-sav-cream">between 400 and 800 cattle</span>
+              for <span class="font-semibold text-sav-cream">4 consecutive rounds</span> while
+              banking the level's currency target (150 / 200 / 250 / 300). Four levels of
+              lion pressure in the menu &mdash; <span class="font-semibold text-sav-cream">Lions 1</span>
+              (8 lions) through <span class="font-semibold text-sav-cream">Lions 4</span>
+              (20 lions).
+            </p>
+          </div>
+        </div>
+        <p class="mt-4 font-nav text-[11px] text-sav-cream/50">
+          Left mouse button picks up and interacts; right mouse button places and builds.
+          A carried animal is held in hand until you place it on a valid cell.
+        </p>
+      </section>
+    </main>
+
+    <footer class="border-t border-sav-tan/15 bg-sav-night py-4 text-center font-nav text-[11px] text-sav-cream/50">
+      EcoKnowGames &middot; an ecological decision-making game for the conference
+    </footer>
+
     <script>
       var canvas = document.querySelector("#unity-canvas");
 
-      // Shows a temporary message banner/ribbon for a few seconds, or
-      // a permanent error message on top of the canvas if type=='error'.
-      // If type=='warning', a yellow highlight color is used.
-      // Modify or remove this function to customize the visually presented
-      // way that non-critical warnings and error messages are presented to the
-      // user.
+      // Mobile menu toggle
+      var menuToggle = document.querySelector("#mobile-menu-toggle");
+      var mobileMenu = document.querySelector("#mobile-menu");
+      var menuIconOpen = document.querySelector("#menu-icon-open");
+      var menuIconClose = document.querySelector("#menu-icon-close");
+      menuToggle.addEventListener("click", function() {
+        var isOpen = !mobileMenu.classList.contains("hidden");
+        if (isOpen) {
+          mobileMenu.classList.add("hidden");
+          mobileMenu.classList.remove("flex");
+          menuIconOpen.classList.remove("hidden");
+          menuIconClose.classList.add("hidden");
+        } else {
+          mobileMenu.classList.remove("hidden");
+          mobileMenu.classList.add("flex");
+          menuIconOpen.classList.add("hidden");
+          menuIconClose.classList.remove("hidden");
+        }
+      });
+
       function unityShowBanner(msg, type) {
         var warningBanner = document.querySelector("#unity-warning");
         function updateBannerVisibility() {
@@ -42,9 +215,9 @@
         var div = document.createElement('div');
         div.innerHTML = msg;
         warningBanner.appendChild(div);
-        if (type == 'error') div.style = 'background: red; padding: 10px;';
+        if (type == 'error') div.style = 'background: #C9402B; color: #fff; padding: 10px;';
         else {
-          if (type == 'warning') div.style = 'background: yellow; padding: 10px;';
+          if (type == 'warning') div.style = 'background: #E8A33D; color: #14100B; padding: 10px;';
           setTimeout(function() {
             warningBanner.removeChild(div);
             updateBannerVisibility();
@@ -54,58 +227,27 @@
       }
 
       var buildUrl = "Build";
-      var loaderUrl = buildUrl + "/Namibia.loader.js";
+      var loaderUrl = buildUrl + "/Lions.loader.js";
       var config = {
         arguments: [],
-        dataUrl: buildUrl + "/Namibia.data",
-        frameworkUrl: buildUrl + "/Namibia.framework.js",
-        codeUrl: buildUrl + "/Namibia.wasm",
+        dataUrl: buildUrl + "/Lions.data",
+        frameworkUrl: buildUrl + "/Lions.framework.js",
+        codeUrl: buildUrl + "/Lions.wasm",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "DefaultCompany",
-        productName: "EcoKnows",
-        productVersion: "1.0",
+        productName: "EcoKnows Creator",
+        productVersion: "1.1.0",
         showBanner: unityShowBanner,
-        // errorHandler: function(err, url, line) {
-        //    alert("error " + err + " occurred at line " + line);
-        //    // Return 'true' if you handled this error and don't want Unity
-        //    // to process it further, 'false' otherwise.
-        //    return true;
-        // },
       };
 
-      // By default, Unity keeps WebGL canvas render target size matched with
-      // the DOM size of the canvas element (scaled by window.devicePixelRatio)
-      // Set this to false if you want to decouple this synchronization from
-      // happening inside the engine, and you would instead like to size up
-      // the canvas DOM size and WebGL render target sizes yourself.
-      // config.matchWebGLToCanvasSize = false;
-
-      // If you would like all file writes inside Unity Application.persistentDataPath
-      // directory to automatically persist so that the contents are remembered when
-      // the user revisits the site the next time, uncomment the following line:
-      // config.autoSyncPersistentDataPath = true;
-      // This autosyncing is currently not the default behavior to avoid regressing
-      // existing user projects that might rely on the earlier manual
-      // JS_FileSystem_Sync() behavior, but in future Unity version, this will be
-      // expected to change.
-
       if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
-        // Mobile device style: fill the whole browser client area with the game canvas:
-
         var meta = document.createElement('meta');
         meta.name = 'viewport';
         meta.content = 'width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes';
         document.getElementsByTagName('head')[0].appendChild(meta);
         document.querySelector("#unity-container").className = "unity-mobile";
         canvas.className = "unity-mobile";
-
-        // To lower canvas resolution on mobile devices to gain some
-        // performance, uncomment the following line:
-        // config.devicePixelRatio = 1;
-
-
       } else {
-        // Desktop style: Render the game canvas in a window that can be maximized to fullscreen:
         canvas.style.width = "960px";
         canvas.style.height = "600px";
       }
@@ -117,19 +259,21 @@
       script.onload = () => {
         createUnityInstance(canvas, config, (progress) => {
           document.querySelector("#unity-progress-bar-full").style.width = 100 * progress + "%";
-              }).then((unityInstance) => {
-                document.querySelector("#unity-loading-bar").style.display = "none";
-                document.querySelector("#unity-fullscreen-button").onclick = () => {
-                  unityInstance.SetFullscreen(1);
-                };
-
-              }).catch((message) => {
-                alert(message);
-              });
-            };
+        }).then((unityInstance) => {
+          document.querySelector("#unity-loading-bar").style.display = "none";
+          // Wire up fullscreen buttons in navbar
+          document.querySelector("#nav-fullscreen-button").onclick = () => {
+            unityInstance.SetFullscreen(1);
+          };
+          document.querySelector("#mobile-fullscreen-button").onclick = () => {
+            unityInstance.SetFullscreen(1);
+          };
+        }).catch((message) => {
+          alert(message);
+        });
+      };
 
       document.body.appendChild(script);
-
     </script>
   </body>
 </html>
